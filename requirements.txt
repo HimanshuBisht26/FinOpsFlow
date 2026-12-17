@@ -1,0 +1,9 @@
+
+duckdb
+pandas
+pyarrow
+PyYAML
+typer
+rich
+pytest
+dbt-duckdb

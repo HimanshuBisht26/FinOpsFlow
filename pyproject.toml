@@ -1,0 +1,21 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finopsflow"
+version = "0.1.0"
+description = "Cloud Cost Intelligence and Unit Economics Engine"
+requires-python = ">=3.10"
+dependencies = [
+    "duckdb",
+    "pandas",
+    "pyarrow",
+    "PyYAML",
+    "typer",
+    "rich"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,17 @@
+
+project:
+  name: FinOpsFlow
+  version: "0.1.0"
+
+storage:
+  raw_path: data/raw
+  processed_path: data/processed
+  sample_path: data/sample
+
+database:
+  engine: duckdb
+  path: data/finopsflow.duckdb
+
+normalization:
+  target_schema: FOCUS
+  target_version: "1.0"
