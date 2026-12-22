@@ -1,0 +1,39 @@
+# FinOpsFlow – AWS Billing Data Ingestion Report
+
+## 1. Objective
+Convert the AWS billing CSV dataset into compressed Parquet format for efficient analytical processing.
+
+## 2. Source Dataset
+- File: Dec2018-WorkshopCUR-00001.csv
+- Source: AWS Well-Architected Labs sample dataset
+- Format: CSV
+- Total rows: 91,264
+- Total columns: 127
+
+## 3. Ingestion Process
+- Loaded the CSV dataset using Python Pandas.
+- Converted the dataset into Apache Parquet format.
+- Used PyArrow as the Parquet engine.
+- Applied Snappy compression.
+- Saved the output in the processed AWS data directory.
+
+## 4. Output Details
+- Output file: aws_billing.parquet
+- Output format: Parquet
+- File size: 1.23 MB
+- Rows processed: 91,264
+- Columns preserved: 127
+
+## 5. Validation
+- Confirmed the Parquet file was created successfully.
+- Read the Parquet file back using Pandas.
+- Verified that all 91,264 rows were preserved.
+- Verified that all 127 columns were preserved.
+
+## 6. Limitations
+- This implementation loads the complete CSV into memory.
+- Large-scale chunked ingestion with consistent schema handling is a future improvement.
+- The source is a historical AWS workshop sample, not a live customer billing export.
+
+## 7. Status
+AWS CSV-to-Parquet ingestion completed and validated.
