@@ -1,0 +1,90 @@
+# AWS Billing Analytics – FinOpsFlow
+
+## 1. About This Work
+
+As part of the FinOpsFlow project, I used DuckDB to perform basic analysis on the AWS billing data.
+
+The main aim was to understand how much was spent on different AWS services and how the cost changed across the billing period.
+
+## 2. Dataset Used
+
+I used the AWS Cost and Usage Report sample dataset that was processed on Day 4.
+
+- Dataset: Dec2018-WorkshopCUR-00001.csv
+- Records analyzed: 91,264
+- Total columns: 127
+- Processed format: Parquet
+- Database used: DuckDB
+
+## 3. Total Cost
+
+After loading the Parquet data into DuckDB, I ran a SQL query using SUM() to calculate the total unadjusted line-item cost.
+
+**Total cost obtained: $408.38**
+
+## 4. Service-wise Cost Analysis
+
+I used GROUP BY to calculate the total cost for each AWS service.
+
+The results showed that AmazonEC2 had the highest cost, followed by AmazonQuickSight.
+
+| Service | Cost (USD) |
+|---|---:|
+| AmazonEC2 | 364.69 |
+| AmazonQuickSight | 40.58 |
+| AWSConfig | 2.11 |
+| AmazonGuardDuty | 0.49 |
+| AmazonS3 | 0.27 |
+| AmazonRDS | 0.22 |
+
+The remaining services had costs that rounded to $0.00.
+
+## 5. Daily Cost Analysis
+
+I also grouped the billing records by usage date to check daily spending.
+
+Here are the results for the first 10 days:
+
+| Date | Cost (USD) |
+|---|---:|
+| 2018-12-01 | 160.45 |
+| 2018-12-02 | 8.27 |
+| 2018-12-03 | 9.24 |
+| 2018-12-04 | 8.48 |
+| 2018-12-05 | 8.39 |
+| 2018-12-06 | 8.39 |
+| 2018-12-07 | 8.39 |
+| 2018-12-08 | 8.39 |
+| 2018-12-09 | 8.39 |
+| 2018-12-10 | 8.39 |
+
+December 1 has a much higher recorded cost compared to the following days. This is something I would like to investigate further during the anomaly detection stage.
+
+## 6. SQL Concepts Used
+
+During this task, I used the following SQL operations:
+
+- SUM() to calculate total cost.
+- GROUP BY to group records by AWS service and date.
+- ORDER BY to arrange services based on spending.
+- ROUND() to display costs up to two decimal places.
+- CAST() to extract the date from the usage timestamp.
+
+## 7. What I Observed
+
+From the analysis, I found that EC2 contributes the largest share of the recorded AWS cost. It accounts for approximately 89.3% of the total.
+
+This shows why service-wise cost analysis is useful in FinOps. It helps identify which services contribute most to cloud spending.
+
+The daily cost results also show that there is a significant difference between some usage dates. Further investigation will be needed before identifying the reason.
+
+## 8. Current Limitations
+
+- The analysis currently uses one historical AWS sample dataset from December 2018.
+- The calculated amount is based on unadjusted line-item costs and may not match the final AWS invoice.
+- Azure billing data has not yet been integrated.
+- The daily cost difference has not yet been investigated.
+
+## 9. Completion
+
+DuckDB database creation, Parquet data loading and basic SQL-based billing analysis have been completed successfully.
