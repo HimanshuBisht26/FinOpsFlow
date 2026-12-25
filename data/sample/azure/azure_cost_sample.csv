@@ -1,0 +1,8 @@
+
+BillingAccountId,BillingCurrencyCode,BillingPeriodStartDate,BillingPeriodEndDate,Date,ServiceName,ResourceId,Quantity,CostInBillingCurrency,ProductName
+AZ-ACCOUNT-001,USD,2026-12-01,2026-12-31,2026-12-01,Virtual Machines,/subscriptions/az-001/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/vm-web-01,120,48.50,Standard D4s v5 VM
+AZ-ACCOUNT-001,USD,2026-12-01,2026-12-31,2026-12-01,Storage,/subscriptions/az-001/resourceGroups/rg-prod/providers/Microsoft.Storage/storageAccounts/prodstore,500,12.75,Blob Storage
+AZ-ACCOUNT-001,USD,2026-12-01,2026-12-31,2026-12-02,Azure SQL Database,/subscriptions/az-001/resourceGroups/rg-db/providers/Microsoft.Sql/servers/sql-prod,24,35.20,General Purpose SQL Database
+AZ-ACCOUNT-001,USD,2026-12-01,2026-12-31,2026-12-02,Virtual Machines,/subscriptions/az-001/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/vm-api-01,96,39.60,Standard D2s v5 VM
+AZ-ACCOUNT-001,USD,2026-12-01,2026-12-31,2026-12-03,Networking,/subscriptions/az-001/resourceGroups/rg-network/providers/Microsoft.Network/publicIPAddresses/ip-prod,72,8.40,Public IP Address
+AZ-ACCOUNT-001,USD,2026-12-01,2026-12-31,2026-12-03,Storage,/subscriptions/az-001/resourceGroups/rg-prod/providers/Microsoft.Storage/storageAccounts/backups,800,18.90,Backup Storage
