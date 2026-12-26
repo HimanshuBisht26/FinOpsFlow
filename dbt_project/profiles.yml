@@ -1,0 +1,8 @@
+finopsflow:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: 'data/processed/aws/finopsflow.duckdb'
+      schema: main
+      threads: 4

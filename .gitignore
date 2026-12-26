@@ -40,3 +40,8 @@ Thumbs.db
 
 # Keep large AWS sample datasets local
 data/sample/aws/*.csv
+
+# dbt generated files
+dbt_project/logs/
+dbt_project/target/
+dbt_project/.user.yml
