@@ -15,6 +15,6 @@ select
     EffectiveCost
 
 from read_parquet([
-    'data/processed/aws/focus_aws.parquet',
-    'data/processed/azure/focus_azure.parquet'
+    '../data/processed/aws/focus_aws.parquet',
+    '../data/processed/azure/focus_azure.parquet'
 ])

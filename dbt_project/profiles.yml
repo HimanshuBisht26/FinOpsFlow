@@ -3,6 +3,6 @@ finopsflow:
   outputs:
     dev:
       type: duckdb
-      path: 'data/processed/aws/finopsflow.duckdb'
+      path: '../data/processed/aws/finopsflow.duckdb'
       schema: main
       threads: 4

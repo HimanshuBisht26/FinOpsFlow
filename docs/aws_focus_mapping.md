@@ -56,7 +56,6 @@ I also added a ChargeCategory column. Normal usage records are marked as Usage, 
 
 These calculations are part of my initial implementation. The reservation cost treatment still needs further validation to make sure there is no double counting and that it follows the complete FOCUS 1.0 rules.
 
-:::writing{variant="document" id="63821"}
 ## 4. Testing and Results
 
 After writing the normalization code, I ran it on the AWS billing dataset and checked the generated Parquet file.
@@ -76,17 +75,45 @@ I also checked the billing records based on their line item types.
 The dataset contains Usage, DiscountedUsage and RIFee records. This helped me understand how AWS represents regular usage and Reserved Instance charges.
 
 The difference between BilledCost and EffectiveCost is related to the cost treatment used for Reserved Instances. I have kept this calculation as an initial implementation and will review it further before considering it fully validated.
-:::
 
-## 5. Current Limitations and Next Steps
+## 5. Additional Data Quality Checks
+
+As part of the Day 9 work, I performed additional checks on the normalized output using DuckDB.
+
+Some of the results were:
+
+- All 91,264 source records were retained in the normalized Parquet file.
+- No exact duplicate rows were found.
+- No missing values were found in the key account, currency, date and cost fields checked.
+- No invalid usage date ranges were found.
+- No negative BilledCost or EffectiveCost values were found.
+- 18,300 records did not contain a ResourceId. These records need to be considered in the context of shared or account-level charges rather than automatically treated as invalid.
+
+I also compared the cost totals calculated from the DuckDB database and the normalized Parquet file. Both returned the same BilledCost and EffectiveCost totals.
+
+## 6. DuckDB Performance Check
+
+I performed an initial query performance comparison between the DuckDB database table and the normalized Parquet file.
+
+| Query | Execution time |
+|---|---:|
+| Matching DuckDB database query | 58.7951 seconds |
+| Parquet aggregation query | 54.5839 seconds |
+
+The Parquet query was approximately 7.2% faster in this initial test.
+
+These timings are preliminary and based on individual runs on my local machine. More repeated tests would be needed before making a final performance comparison.
+
+## 7. Current Limitations and Next Steps
 
 At this stage, I have completed the basic AWS billing normalization. There are still some improvements to make.
 
 - Add more FOCUS fields that are required for complete FOCUS 1.0 compatibility.
 - Review the Reserved Instance cost calculation in more detail.
-- Add validation checks for missing values and incorrect cost values.
+- Improve validation checks for missing values and incorrect cost values.
 - Test the normalized data with more billing records.
+- Repeat performance measurements under consistent conditions.
 
 I will work on these improvements in the next stages of FinOpsFlow.
 
-This completes the first version of the AWS billing normalization module.
+This completes the first version of the AWS billing normalization module and its initial audit.
